@@ -6,16 +6,19 @@
 <meta name="color-scheme" content="dark">
 <title>Alex Menezes — Imóveis de Alto Padrão em BH &amp; Nova Lima</title>
 <meta name="description" content="Curadoria e negociação estratégica de imóveis de alto padrão em Belo Horizonte e Nova Lima: Pampulha, Buritis, Mangabeiras, Vila Alpina, Vila Castela e Vale do Sereno.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="imagens/favicon.png">
+<link rel="shortcut icon" type="image/png" href="imagens/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="imagens/favicon.png">
+<link rel="preload" as="image" href="imagens/alex-perfil.jpg" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Alex Menezes — Imóveis de Alto Padrão">
 <meta property="og:description" content="Há endereços que mudam uma vida. Alto padrão em Belo Horizonte e Nova Lima, com curadoria e negociação estratégica.">
 <meta property="og:url" content="https://alex-menezes-im-veis.vercel.app/">
-<meta property="og:image" content="https://alex-menezes-im-veis.vercel.app/assets/og.jpg">
+<meta property="og:image" content="https://alex-menezes-im-veis.vercel.app/imagens/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="imagens/buritis-obra-prima.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -38,7 +41,7 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--gold);color:var(--ink)}
 
 /* ---------- splash ---------- */
-#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 90% at 50% 0%,#1d1712 0%,var(--ink) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .6s ease}
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 90% at 50% 0%,#1d1712 0%,var(--ink) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .55s cubic-bezier(.76,0,.24,1),opacity .4s ease}
 #splash.done{transform:translateY(-100%);opacity:.98;pointer-events:none}
 #splash .mono{font-family:var(--serif);font-size:64px;font-weight:600;letter-spacing:.06em;color:var(--gold);line-height:1}
 #splash .mono em{font-style:italic;color:var(--ivory)}
@@ -48,13 +51,13 @@ a{color:inherit;text-decoration:none}
 #splash .pct{font-size:12px;letter-spacing:.3em;color:var(--ivory-faint);font-variant-numeric:tabular-nums}
 
 /* ---------- header ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:18px;
+header{position:fixed;top:0;left:0;right:0;z-index:210;display:flex;align-items:center;gap:18px;
   padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 10px;
   background:linear-gradient(180deg,rgba(11,9,8,.72),rgba(11,9,8,.38) 70%,transparent);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
   border-bottom:1px solid rgba(243,234,217,.07)}
 .brand{display:flex;align-items:center;gap:12px;min-height:44px}
-.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.brand img{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;object-position:center 22%;background:var(--ivory);border:1.5px solid var(--gold-bright);box-shadow:0 2px 14px rgba(0,0,0,.55);opacity:1}
 .brand .bt{line-height:1.15}
 .brand .bt b{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.04em;display:block}
 .brand .bt span{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
@@ -73,27 +76,30 @@ nav + .wa-btn{margin-left:8px}
 /* ---------- film ---------- */
 .film{position:relative;height:640vh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--ink)}
-.chapter{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity}
-.chapter .ph{position:absolute;inset:0;overflow:hidden}
+.chapter{position:absolute;inset:0;visibility:hidden}
+.chapter:first-child{visibility:visible}
+.chapter .ph,.chapter .shade{opacity:0}
+.chapter:first-child .ph,.chapter:first-child .shade{opacity:1}
+.chapter .ph{position:absolute;inset:0;overflow:hidden;will-change:opacity}
 .chapter .ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
 .chapter .shade{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(11,9,8,.62) 0%,rgba(11,9,8,.18) 46%,transparent 72%),
-  linear-gradient(0deg,rgba(11,9,8,.88) 0%,rgba(11,9,8,.34) 34%,transparent 58%),
-  linear-gradient(180deg,rgba(11,9,8,.5) 0%,transparent 22%)}
+  linear-gradient(90deg,rgba(11,9,8,.34) 0%,rgba(11,9,8,.08) 46%,transparent 72%),
+  linear-gradient(0deg,rgba(11,9,8,.46) 0%,rgba(11,9,8,.14) 34%,transparent 58%),
+  linear-gradient(180deg,rgba(11,9,8,.26) 0%,transparent 22%)}
 .ch-text{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(56px,9svh,96px);max-width:680px;will-change:transform,opacity}
-.kicker{display:flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:20px}
+.kicker{display:flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:20px;text-shadow:0 1px 12px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.9)}
 .kicker::before{content:"";width:44px;height:1px;background:var(--gold)}
-.ch-text h1,.ch-text h2{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.2vw,92px);line-height:1.02;letter-spacing:.005em;text-wrap:balance}
+.ch-text h1,.ch-text h2{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.2vw,92px);line-height:1.02;letter-spacing:.005em;text-wrap:balance;text-shadow:0 2px 28px rgba(0,0,0,.65),0 1px 6px rgba(0,0,0,.85)}
 .ch-text h1 em,.ch-text h2 em{font-style:italic;color:var(--gold-bright)}
-.ch-text p{margin-top:20px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--ivory-dim);max-width:52ch}
+.ch-text p{margin-top:20px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:rgba(243,234,217,.92);max-width:52ch;text-shadow:0 1px 14px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.9)}
 .ch-cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:48px;padding:0 24px;border:1px solid var(--line);border-radius:999px;font-size:14px;letter-spacing:.06em;color:var(--ivory);background:rgba(11,9,8,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,background .25s}
 .ch-cta:hover{border-color:var(--gold);background:rgba(201,163,92,.14)}
-.rail{position:absolute;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:5}
+.rail{position:absolute;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:20;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .rail span{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-faint);transition:color .3s}
 .rail span::after{content:"";width:22px;height:1px;background:rgba(243,234,217,.3);transition:all .35s}
 .rail span.on{color:var(--gold-bright)}
 .rail span.on::after{width:44px;background:var(--gold)}
-.film-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:18px;z-index:5}
+.film-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:18px;z-index:20;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .film-foot .count{font-size:11.5px;letter-spacing:.3em;color:var(--ivory-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 .film-foot .count b{color:var(--gold-bright);font-weight:600}
 .film-foot .track{flex:1;height:1px;background:rgba(243,234,217,.16);overflow:hidden}
@@ -105,8 +111,8 @@ nav + .wa-btn{margin-left:8px}
   .chapter{display:flex;flex-direction:column}
   .chapter .ph{position:relative;inset:auto;height:56svh;flex:none}
   .chapter .ph::after{content:"";position:absolute;inset:0;background:
-    linear-gradient(180deg,rgba(11,9,8,.42) 0%,transparent 24%),
-    linear-gradient(0deg,var(--ink) 0%,rgba(11,9,8,.55) 16%,transparent 42%)}
+    linear-gradient(180deg,rgba(11,9,8,.2) 0%,transparent 24%),
+    linear-gradient(0deg,var(--ink) 0%,rgba(11,9,8,.26) 14%,transparent 34%)}
   .chapter .shade{display:none}
   .ch-text{position:relative;left:auto;right:auto;bottom:auto;padding:6px 22px 0;max-width:none}
   .ch-text h1,.ch-text h2{font-size:clamp(40px,11.5vw,54px)}
@@ -119,7 +125,8 @@ nav + .wa-btn{margin-left:8px}
 }
 .film.static{height:auto}
 .film.static .stage{position:relative;height:auto;overflow:visible}
-.film.static .chapter{position:relative;inset:auto;opacity:1;visibility:visible;height:100svh}
+.film.static .chapter{position:relative;inset:auto;visibility:visible;height:100svh}
+.film.static .chapter .ph,.film.static .chapter .shade{opacity:1}
 .film.static .rail,.film.static .film-foot{display:none}
 @media(max-width:640px){.film.static .chapter{height:auto;min-height:100svh;padding-bottom:64px}}
 
@@ -147,7 +154,7 @@ h2.title em{font-style:italic;color:var(--gold-bright)}
 .card .ph{position:relative;aspect-ratio:4/4.6;overflow:hidden;border-radius:6px;background:var(--ink3)}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
 .card:hover .ph img{transform:scale(1.045)}
-.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,9,8,.5),transparent 42%)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,9,8,.34),transparent 42%)}
 .card .tag{position:absolute;top:16px;left:16px;z-index:2;padding:8px 14px;border-radius:999px;background:rgba(11,9,8,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(243,234,217,.18);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory)}
 .card .price{position:absolute;left:20px;bottom:16px;z-index:2;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ivory)}
 .card .price small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:2px}
@@ -165,7 +172,7 @@ h2.title em{font-style:italic;color:var(--gold-bright)}
 .regioes-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(36px,6vw,96px);align-items:start}
 .regioes .ph{position:sticky;top:110px;border-radius:6px;overflow:hidden;aspect-ratio:3/3.9}
 .regioes .ph img{width:100%;height:100%;object-fit:cover}
-.regioes .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(0deg,rgba(11,9,8,.82),transparent);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory-dim)}
+.regioes .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(0deg,rgba(11,9,8,.58),transparent);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory-dim)}
 .region-group + .region-group{margin-top:56px}
 .region-group h3{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);padding-bottom:16px;border-bottom:1px solid var(--line)}
 .region{display:flex;align-items:baseline;gap:20px;padding:24px 2px;border-bottom:1px solid var(--line-soft)}
@@ -219,7 +226,7 @@ h2.title em{font-style:italic;color:var(--gold-bright)}
 .cta{text-align:center;overflow:hidden}
 .cta .bg{position:absolute;inset:0}
 .cta .bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
-.cta .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(11,9,8,.55) 34%,rgba(11,9,8,.72) 72%,var(--ink) 100%)}
+.cta .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(11,9,8,.36) 34%,rgba(11,9,8,.52) 72%,var(--ink) 100%)}
 .cta .wrap{position:relative;z-index:2;padding-top:clamp(130px,17vw,210px);padding-bottom:clamp(110px,14vw,170px)}
 .cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7vw,88px);line-height:1.04;text-wrap:balance}
 .cta h2 em{font-style:italic;color:var(--gold-bright)}
@@ -235,7 +242,7 @@ footer .fcol a{display:inline-flex;align-items:center;min-height:44px;color:var(
 footer .fcol a:hover{color:var(--gold-bright)}
 footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.7;color:var(--ivory-faint)}
 </style>
-<noscript><style>#splash{display:none}.chapter{position:relative;opacity:1;visibility:visible;height:100svh}.film{height:auto}.stage{position:relative;height:auto}.reveal{opacity:1;transform:none}</style></noscript>
+<noscript><style>#splash{display:none}.chapter{position:relative;visibility:visible;height:100svh}.chapter .ph,.chapter .shade{opacity:1}.film{height:auto}.stage{position:relative;height:auto}.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="locked">
 
@@ -248,7 +255,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
 
 <header>
   <a class="brand" href="#topo" aria-label="Alex Menezes — início">
-    <img src="assets/alex-perfil.jpg" alt="Alex Menezes" width="40" height="40">
+    <img src="imagens/alex-perfil.jpg" alt="Alex Menezes" width="44" height="44" fetchpriority="high" decoding="sync" onerror="this.onerror=null;this.src='imagens/favicon.png'">
     <span class="bt"><b>Alex Menezes</b><span>Alto Padrão · BH &amp; Nova Lima</span></span>
   </a>
   <nav aria-label="Seções">
@@ -268,7 +275,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
 <section class="film" id="film" aria-label="Apresentação">
   <div class="stage">
     <article class="chapter">
-      <div class="ph"><img src="assets/buritis-obra-prima.jpg" alt="Residência de alto padrão iluminada à noite no Buritis, Belo Horizonte" fetchpriority="high"></div>
+      <div class="ph"><img src="imagens/buritis-obra-prima.jpg" alt="Residência de alto padrão iluminada à noite no Buritis, Belo Horizonte" fetchpriority="high"></div>
       <div class="shade"></div>
       <div class="ch-text">
         <p class="kicker">Alex Menezes · Alto Padrão</p>
@@ -277,7 +284,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </div>
     </article>
     <article class="chapter">
-      <div class="ph"><img src="assets/vila-alpina.jpg" alt="Sala com pé-direito duplo e escada de vidro de casa no Condomínio Vila Alpina, Nova Lima"></div>
+      <div class="ph"><img src="imagens/vila-alpina.jpg" alt="Sala com pé-direito duplo e escada de vidro de casa no Condomínio Vila Alpina, Nova Lima"></div>
       <div class="shade"></div>
       <div class="ch-text">
         <p class="kicker">O imóvel dos sonhos</p>
@@ -286,7 +293,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </div>
     </article>
     <article class="chapter">
-      <div class="ph"><img src="assets/vila-sogno-natureza.jpg" alt="Piscina e área de lazer de casa em condomínio fechado no Buritis"></div>
+      <div class="ph"><img src="imagens/vila-sogno-natureza.jpg" alt="Piscina e área de lazer de casa em condomínio fechado no Buritis"></div>
       <div class="shade"></div>
       <div class="ch-text">
         <p class="kicker">Curadoria, não catálogo</p>
@@ -295,7 +302,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </div>
     </article>
     <article class="chapter">
-      <div class="ph"><img src="assets/pampulha.jpg" alt="Vista aérea de propriedade com piscina na Orla da Lagoa da Pampulha"></div>
+      <div class="ph"><img src="imagens/pampulha.jpg" alt="Vista aérea de propriedade com piscina na Orla da Lagoa da Pampulha"></div>
       <div class="shade"></div>
       <div class="ch-text">
         <p class="kicker">Belo Horizonte</p>
@@ -304,7 +311,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </div>
     </article>
     <article class="chapter">
-      <div class="ph"><img src="assets/miro.jpg" alt="Edifício Miró, torre residencial de curvas no Vale do Sereno, Nova Lima"></div>
+      <div class="ph"><img src="imagens/miro.jpg" alt="Edifício Miró, torre residencial de curvas no Vale do Sereno, Nova Lima"></div>
       <div class="shade"></div>
       <div class="ch-text">
         <p class="kicker">Nova Lima</p>
@@ -313,7 +320,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </div>
     </article>
     <article class="chapter">
-      <div class="ph"><img src="assets/castela2.jpg" alt="Vista aérea dos condomínios Vila Castela e da mata de Nova Lima"></div>
+      <div class="ph"><img src="imagens/castela2.jpg" alt="Vista aérea dos condomínios Vila Castela e da mata de Nova Lima"></div>
       <div class="shade"></div>
       <div class="ch-text">
         <p class="kicker">E onde tudo começa</p>
@@ -355,7 +362,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
 
     <div class="grid">
       <a class="card reveal" data-cat="investimento" href="https://www.instagram.com/reel/DfnSuLJPTi2/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/pampulha.jpg" alt="Vista aérea da propriedade na Orla da Lagoa da Pampulha, com piscina e jardim" loading="lazy">
+        <div class="ph"><img src="imagens/pampulha.jpg" alt="Vista aérea da propriedade na Orla da Lagoa da Pampulha, com piscina e jardim" loading="lazy">
           <span class="tag">Investimento</span>
           <span class="price"><small>Valor anunciado</small>R$ 8.900.000</span></div>
         <div class="meta">
@@ -367,7 +374,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="casa" href="https://www.instagram.com/reel/DUWn_2Dka3i/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/vila-alpina.jpg" alt="Sala de pé-direito duplo com escada de vidro da casa no Vila Alpina" loading="lazy">
+        <div class="ph"><img src="imagens/vila-alpina.jpg" alt="Sala de pé-direito duplo com escada de vidro da casa no Vila Alpina" loading="lazy">
           <span class="tag">Casa</span>
           <span class="price"><small>860 m² construídos</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -379,7 +386,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="casa" href="https://www.instagram.com/reel/DUQsqvJkXEN/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/vila-sogno.jpg" alt="Vista aérea das casas do Condomínio Vila Sogno junto à mata, no Buritis" loading="lazy">
+        <div class="ph"><img src="imagens/vila-sogno.jpg" alt="Vista aérea das casas do Condomínio Vila Sogno junto à mata, no Buritis" loading="lazy">
           <span class="tag">Casa nova</span>
           <span class="price"><small>4 suítes</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -391,7 +398,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="apartamento" href="https://www.instagram.com/reel/DYQEsBqx7A4/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/cobertura-buritis.jpg" alt="Vista aérea dos prédios do bairro Buritis, em Belo Horizonte" loading="lazy">
+        <div class="ph"><img src="imagens/cobertura-buritis.jpg" alt="Vista aérea dos prédios do bairro Buritis, em Belo Horizonte" loading="lazy">
           <span class="tag">Cobertura</span>
           <span class="price"><small>290 m²</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -403,7 +410,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="casa" href="https://www.instagram.com/reel/DPQ4tPNjs_c/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/mangabeiras.jpg" alt="Vista aérea de casa em condomínio fechado no bairro Mangabeiras" loading="lazy">
+        <div class="ph"><img src="imagens/mangabeiras.jpg" alt="Vista aérea de casa em condomínio fechado no bairro Mangabeiras" loading="lazy">
           <span class="tag">Casa</span>
           <span class="price"><small>Terreno de 680 m²</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -415,7 +422,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="apartamento" href="https://www.instagram.com/reel/DN0wVMUYu9Z/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/miro.jpg" alt="Edifício Miró no Vale do Sereno, com suas curvas e a mata ao redor" loading="lazy">
+        <div class="ph"><img src="imagens/miro.jpg" alt="Edifício Miró no Vale do Sereno, com suas curvas e a mata ao redor" loading="lazy">
           <span class="tag">Duplex</span>
           <span class="price"><small>231 m²</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -427,7 +434,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="terreno" href="https://www.instagram.com/reel/DR2z-CXEgeM/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/lote-castela.jpg" alt="Projeto aprovado da casa linear de 450 m² para o lote no Vila Castela Reserva" loading="lazy">
+        <div class="ph"><img src="imagens/lote-castela.jpg" alt="Projeto aprovado da casa linear de 450 m² para o lote no Vila Castela Reserva" loading="lazy">
           <span class="tag">Terreno + projeto</span>
           <span class="price"><small>Valor anunciado</small>R$ 2.600.000</span></div>
         <div class="meta">
@@ -439,7 +446,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="terreno" href="https://www.instagram.com/reel/DUYEmDtEdu2/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/lote-alpina.jpg" alt="Vista aérea do lote e da mata no Condomínio Vila Alpina, Nova Lima" loading="lazy">
+        <div class="ph"><img src="imagens/lote-alpina.jpg" alt="Vista aérea do lote e da mata no Condomínio Vila Alpina, Nova Lima" loading="lazy">
           <span class="tag">Terreno</span>
           <span class="price"><small>1.000 m²</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -451,7 +458,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       </a>
 
       <a class="card reveal" data-cat="investimento" href="https://www.instagram.com/reel/DW1WD7eDs30/" target="_blank" rel="noopener">
-        <div class="ph"><img src="assets/fazenda.jpg" alt="Vista aérea dos campos da fazenda em Santana de Pirapama" loading="lazy">
+        <div class="ph"><img src="imagens/fazenda.jpg" alt="Vista aérea dos campos da fazenda em Santana de Pirapama" loading="lazy">
           <span class="tag">Rural</span>
           <span class="price"><small>234 hectares</small>Valor sob consulta</span></div>
         <div class="meta">
@@ -477,7 +484,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
     </div>
     <div class="regioes-grid" style="margin-top:56px">
       <figure class="ph reveal">
-        <img src="assets/cobertura-buritis.jpg" alt="Vista aérea do Buritis, Belo Horizonte" loading="lazy">
+        <img src="imagens/cobertura-buritis.jpg" alt="Vista aérea do Buritis, Belo Horizonte" loading="lazy">
         <figcaption>Buritis · Belo Horizonte</figcaption>
       </figure>
       <div>
@@ -507,7 +514,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
   <div class="wrap">
     <div class="sobre-grid">
       <figure class="portrait reveal">
-        <img src="assets/alex-perfil.jpg" alt="Alex Menezes, corretor de imóveis de alto padrão" loading="lazy">
+        <img src="imagens/alex-perfil.jpg" alt="Alex Menezes, corretor de imóveis de alto padrão" loading="lazy">
         <figcaption>Alex Menezes · @corretor.alexmenezes</figcaption>
       </figure>
       <div class="reveal">
@@ -540,7 +547,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
         </ul>
       </div>
       <figure class="ph reveal">
-        <img src="assets/vila-sogno.jpg" alt="Vista aérea de condomínio fechado de alto padrão no Buritis" loading="lazy">
+        <img src="imagens/vila-sogno.jpg" alt="Vista aérea de condomínio fechado de alto padrão no Buritis" loading="lazy">
       </figure>
     </div>
   </div>
@@ -564,7 +571,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
 
 <!-- ============ CTA ============ -->
 <section class="cta">
-  <div class="bg"><img src="assets/buritis-obra-prima.jpg" alt="" loading="lazy"></div>
+  <div class="bg"><img src="imagens/buritis-obra-prima.jpg" alt="" loading="lazy"></div>
   <div class="wrap reveal">
     <h2>O seu próximo capítulo<br>tem <em>endereço.</em></h2>
     <p>Conte ao Alex o que você procura — ou o imóvel que quer vender. A conversa começa no botão de WhatsApp, no topo desta página.</p>
@@ -599,18 +606,18 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
   var splash = document.getElementById("splash"),
       bar = document.getElementById("splashBar"),
       pct = document.getElementById("splashPct"),
-      imgs = ["assets/buritis-obra-prima.jpg","assets/vila-alpina.jpg","assets/vila-sogno-natureza.jpg",
-              "assets/pampulha.jpg","assets/miro.jpg","assets/castela2.jpg","assets/alex-perfil.jpg"],
+      imgs = ["imagens/buritis-obra-prima.jpg","imagens/vila-alpina.jpg","imagens/vila-sogno-natureza.jpg",
+              "imagens/pampulha.jpg","imagens/miro.jpg","imagens/castela2.jpg","imagens/alex-perfil.jpg"],
       loaded = 0, started = Date.now(), finished = false;
 
   function finishSplash(){
     if (finished) return; finished = true;
     bar.style.width = "100%"; pct.textContent = "100%";
-    var wait = Math.max(0, 850 - (Date.now() - started));
+    var wait = Math.max(0, 450 - (Date.now() - started));
     setTimeout(function(){
       splash.classList.add("done");
       document.body.classList.remove("locked");
-      setTimeout(function(){ splash.remove(); }, 1000);
+      setTimeout(function(){ splash.remove(); }, 650);
     }, wait);
   }
   imgs.forEach(function(src){
@@ -623,7 +630,7 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
     };
     im.src = src;
   });
-  setTimeout(finishSplash, 3200); /* nunca trava a página */
+  setTimeout(finishSplash, 1200); /* teto rígido: sai em 1,2s mesmo se o preload travar */
 
   /* ---------- filme em capítulos ---------- */
   var film = document.getElementById("film"),
@@ -648,20 +655,28 @@ footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--line-soft);
       current += (target - current) * 0.085;
       if (Math.abs(target - current) < 0.0004) current = target;
       var pos = current * (N - 1);
+      /* Capítulo-base sempre 100% opaco; só o vizinho seguinte entra por cima,
+         na segunda metade do trecho. Em nenhuma posição a foto apaga. */
+      var base = Math.min(N - 1, Math.floor(pos)),
+          frac = pos - Math.floor(pos),
+          tRaw = base >= N - 1 ? 0 : clamp01((frac - 0.45) / 0.5),
+          fade = smooth(tRaw),
+          swap = smooth((tRaw - 0.46) / 0.08);
       chapters.forEach(function(ch, i){
         var d = pos - i, ad = Math.abs(d);
-        var op = smooth(1 - ad / 0.62);
-        ch.style.opacity = op.toFixed(3);
-        ch.style.visibility = op > 0.003 ? "visible" : "hidden";
-        ch.style.zIndex = String(10 - Math.round(ad * 10));
+        var photoOp = i === base ? 1 : (i === base + 1 ? fade : 0);
+        var textOp = i === base ? 1 - swap : (i === base + 1 ? swap : 0);
+        ch.style.visibility = (i === base || (i === base + 1 && (fade > 0.003 || swap > 0.003))) ? "visible" : "hidden";
+        ch.style.zIndex = String(i + 1);
+        ch.querySelector(".ph").style.opacity = photoOp.toFixed(3);
+        ch.querySelector(".shade").style.opacity = photoOp.toFixed(3);
         var img = ch.querySelector(".ph img");
-        var scale = 1.14 - 0.14 * smooth(1 - ad);
-        var ty = d * -34;
+        var scale = 1.12 - 0.12 * smooth(1 - Math.min(ad, 1));
+        var ty = Math.max(-1, Math.min(1, d)) * -24;
         img.style.transform = "scale(" + scale.toFixed(4) + ") translateY(" + ty.toFixed(1) + "px)";
         var txt = ch.querySelector(".ch-text");
-        var top = smooth(1 - ad / 0.5);
-        txt.style.opacity = top.toFixed(3);
-        txt.style.transform = "translateY(" + ((1 - top) * 44 + d * -18).toFixed(1) + "px)";
+        txt.style.opacity = textOp.toFixed(3);
+        txt.style.transform = "translateY(" + (i === base ? -26 * swap : 30 * (1 - swap)).toFixed(1) + "px)";
       });
       var idx = Math.round(pos);
       rail.forEach(function(s, i){ s.classList.toggle("on", i === idx); });
