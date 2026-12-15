@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep property input validation in src/lib/property-schema.ts to avoid circular RPC imports.
+- Store portfolio records in Lovable Cloud; enforce administrator writes with user_roles and RLS plus server role checks.
+- Keep /admin a read-only demonstration; real management belongs under the authenticated layout.
+- Property images use a private storage bucket and expiring links for published records; only administrators upload.
+- Keep visual tokens and scroll reveal styling in src/styles.css; honor reduced motion.

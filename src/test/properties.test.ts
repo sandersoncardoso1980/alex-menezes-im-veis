@@ -1,0 +1,4 @@
+import { describe,it,expect } from 'vitest';
+import { matchesProperty } from '@/lib/properties';
+import { propertySchema } from '@/lib/property-schema';
+describe('Categorias do portfólio',()=>{const p={purpose:'Venda',property_type:'Casa',city:'Belo Horizonte',neighborhood:'Lourdes',title:'Casa Essência'};it('separa venda de aluguel',()=>{expect(matchesProperty(p,{purpose:'Aluguel'})).toBe(false);expect(matchesProperty(p,{purpose:'Venda'})).toBe(true);});it('separa casas de apartamentos',()=>{expect(matchesProperty(p,{type:'Apartamento'})).toBe(false);expect(matchesProperty(p,{type:'Casa'})).toBe(true);});it('busca cidade e bairro sem diferenciar maiúsculas',()=>{expect(matchesProperty(p,{q:'lourdes'})).toBe(true);expect(matchesProperty(p,{q:'São Paulo'})).toBe(false);});it('rejeita dados inválidos no cadastro',()=>{expect(propertySchema.safeParse({title:'X',price:-1}).success).toBe(false);});});

@@ -1,0 +1,8 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
+import { adminQuery } from '@/lib/properties';
+import { AdminPanel } from '@/components/admin-panel';
+import { Header, Footer } from '@/components/site';
+import { supabase } from '@/integrations/supabase/client';
+export const Route=createFileRoute('/_authenticated/gerenciar')({loader:({context})=>context.queryClient.ensureQueryData(adminQuery()),head:()=>({meta:[{title:'Gerenciar imóveis | Alex Menezes'},{name:'robots',content:'noindex'},{name:'description',content:'Gestão do portfólio imobiliário.'},{property:'og:title',content:'Gestão | Alex Menezes'},{property:'og:description',content:'Portfólio imobiliário.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:Manage,errorComponent:()=> <p>Não foi possível acessar o painel. Entre novamente.</p>,notFoundComponent:()=> <p>Painel não encontrado.</p>});
+function Manage(){const {data}=useSuspenseQuery(adminQuery());const qc=useQueryClient();const navigate=useNavigate();return <><Header/><div className="admin-page" style={{paddingBottom:0}}><button className="text-link" onClick={async()=>{await qc.cancelQueries();qc.clear();await supabase.auth.signOut();await navigate({to:'/auth',replace:true});}}>Sair da conta</button></div>{data.allowed?<AdminPanel properties={data.properties}/>:<div className="page-message"><h1>Acesso ainda não autorizado</h1><p>A conta precisa ser vinculada como administradora para gerenciar imóveis.</p></div>}<Footer/></>}

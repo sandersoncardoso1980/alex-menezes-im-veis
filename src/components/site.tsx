@@ -1,0 +1,7 @@
+import { Link } from '@tanstack/react-router';
+import { ArrowUpRight, Menu, X, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import logo from '@/assets/alex-logo.asset.json';
+import { whatsapp } from '@/lib/properties';
+export function Header(){const [open,setOpen]=useState(false);return <header className="site-header"><Link to="/" className="brand"><img src={logo.url} width="183" height="103" alt="Alex Menezes — Corretores Associados"/></Link><nav className={open?'navigation open':'navigation'}><Link to="/" hash="imoveis" onClick={()=>setOpen(false)}>Encontre seu imóvel</Link><Link to="/" hash="sobre" onClick={()=>setOpen(false)}>Sobre nós</Link><a href={whatsapp()} target="_blank" rel="noreferrer">Contato</a></nav><a className="header-contact" href={whatsapp()} target="_blank" rel="noreferrer">Fale com o Alex <ArrowUpRight size={17}/></a><button className="mobile-menu" aria-label={open?'Fechar menu':'Abrir menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></header>}
+export function Footer(){return <footer className="site-footer"><div className="footer-top"><div><span className="footer-brand">ALEX MENEZES<span>IMÓVEIS</span></span><p>Mais que imóveis. Novos começos.</p></div><a href={whatsapp()} target="_blank" rel="noreferrer"><MessageCircle size={20}/> (31) 99732-0529 <ArrowUpRight size={18}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Alex Menezes Imóveis · Belo Horizonte, MG</span><Link to="/admin">Área administrativa <ArrowUpRight size={12}/></Link></div></footer>}
