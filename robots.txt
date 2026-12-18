@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alex-menezes-im-veis.vercel.app/sitemap.xml
